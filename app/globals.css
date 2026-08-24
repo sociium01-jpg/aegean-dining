@@ -1,0 +1,231 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f4efe7;
+  color: #2c2924;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.label {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #b86f4b;
+  font-weight: 500;
+}
+
+.display {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+}
+
+.section {
+  padding: 7.5rem 6vw 7.5rem;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem 5rem;
+  align-items: start;
+}
+
+.section h2 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+  color: #2c2924;
+  margin: 0.85rem 0 1.5rem;
+}
+
+.section p {
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #5f5a51;
+}
+
+.hero-cta,
+.page-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #b86f4b;
+  color: #fff;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.6rem;
+  pointer-events: auto;
+}
+
+.experience-still {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border: 1px solid rgba(74, 63, 51, 0.16);
+}
+
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 3.5rem;
+  border-top: 1px solid rgba(74, 63, 51, 0.16);
+}
+
+.menu-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1.5rem;
+  padding: 1.75rem 1.25rem 1.75rem 0;
+  border-bottom: 1px solid rgba(74, 63, 51, 0.16);
+  transition: background 0.4s ease, padding-left 0.4s ease;
+}
+
+.menu-item:nth-child(even) {
+  padding-left: 1.75rem;
+  padding-right: 0;
+}
+
+.menu-item:hover {
+  background: #e8ddcc;
+  padding-left: 1.25rem;
+}
+
+.menu-item h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: #2c2924;
+}
+
+.menu-item .price {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: #69705a;
+  font-weight: 500;
+  padding-top: 0.35rem;
+}
+
+.menu-item p {
+  grid-column: 1 / -1;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #5f5a51;
+  font-weight: 300;
+  max-width: 36ch;
+}
+
+.story-quote {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.35;
+  color: #2c2924;
+  font-weight: 400;
+}
+
+.closing {
+  position: relative;
+  text-align: center;
+  padding: 10rem 6vw 11rem;
+  overflow: hidden;
+}
+
+.closing-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, rgba(184, 111, 75, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.closing h2 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  line-height: 1.15;
+  color: #2c2924;
+  margin: 0.9rem 0 1.4rem;
+}
+
+.closing h2 em {
+  font-style: italic;
+  display: block;
+}
+
+.closing .sub {
+  font-weight: 300;
+  color: #5f5a51;
+  max-width: 480px;
+  margin: 0 auto 2.4rem;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 5rem 1.4rem;
+  }
+
+  .section-grid,
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-item:nth-child(even),
+  .menu-item:hover {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .experience-still {
+    aspect-ratio: 4 / 3;
+  }
+
+  .beat-side {
+    width: min(88vw, 360px) !important;
+    left: 1.4rem !important;
+    right: 1.4rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

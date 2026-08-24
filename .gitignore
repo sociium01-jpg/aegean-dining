@@ -1,0 +1,9 @@
+node_modules
+.next
+.netlify
+.vercel
+out
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+/frames
