@@ -10,7 +10,7 @@ export default function ExperienceSection() {
   return (
     <section className="section">
       <div className="section-grid">
-        <Reveal>
+        <Reveal className="app-card">
           <p className="label">The Aegean Experience</p>
           <h2>Evenings written in salt and stone.</h2>
           <p>

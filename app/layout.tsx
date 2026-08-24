@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
@@ -18,6 +18,21 @@ export const metadata: Metadata = {
   title: "Thalassa — Aegean Dining Since 1987",
   description:
     "Caldera tables, catch at dawn, and a kitchen that still cooks as if the island were watching.",
+  appleWebApp: {
+    capable: true,
+    title: "Thalassa",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: {
+    telephone: false,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#F4EFE7",
 };
 
 export default function RootLayout({

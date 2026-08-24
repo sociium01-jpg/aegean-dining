@@ -71,8 +71,8 @@ export default function ScrollHero() {
     let raf = 0;
 
     const draw = (index: number): boolean => {
-      const cw = window.innerWidth;
-      const ch = window.innerHeight;
+      const cw = window.visualViewport?.width ?? window.innerWidth;
+      const ch = window.visualViewport?.height ?? window.innerHeight;
       ctx.fillStyle = CREAM;
       ctx.fillRect(0, 0, cw, ch);
 
@@ -94,8 +94,8 @@ export default function ScrollHero() {
 
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const w = Math.round(window.visualViewport?.width ?? window.innerWidth);
+      const h = Math.round(window.visualViewport?.height ?? window.innerHeight);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
@@ -134,11 +134,13 @@ export default function ScrollHero() {
 
     resize();
     window.addEventListener("resize", resize);
+    window.visualViewport?.addEventListener("resize", resize);
     raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      window.visualViewport?.removeEventListener("resize", resize);
       for (const img of images) {
         if (img) img.onload = null;
       }
@@ -148,17 +150,8 @@ export default function ScrollHero() {
   const instant = reduce ? { duration: 0, delay: 0 } : undefined;
 
   return (
-    <div ref={containerRef} style={{ height: "500vh" }}>
-      <div
-        style={{
-          position: "sticky",
-          top: 0,
-          width: "100vw",
-          height: "100vh",
-          overflow: "hidden",
-          background: CREAM,
-        }}
-      >
+    <div ref={containerRef} className="hero-scrub" style={{ height: "500vh" }}>
+      <div className="hero-sticky">
         <canvas
           ref={canvasRef}
           style={{ width: "100%", height: "100%", display: "block" }}
@@ -172,6 +165,7 @@ export default function ScrollHero() {
         >
           <motion.div
             data-beat="1"
+            className="hero-beat hero-beat-1"
             style={{
               position: "absolute",
               inset: 0,
@@ -302,6 +296,7 @@ export default function ScrollHero() {
 
           <motion.div
             data-beat="4"
+            className="hero-beat hero-beat-4"
             style={{
               position: "absolute",
               inset: 0,

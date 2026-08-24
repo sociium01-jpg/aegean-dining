@@ -48,7 +48,7 @@ const dishes = [
 export default function MenuSection() {
   return (
     <section className="section">
-      <Reveal>
+      <Reveal className="app-card">
         <p className="label">From Land & Sea</p>
         <h2>A taste of the Mediterranean.</h2>
       </Reveal>
